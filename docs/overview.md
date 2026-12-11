@@ -10,9 +10,9 @@ Medios is an open-source resource broker and task-execution system for agentic w
 
 Medios has three core functions:
 
-1. **Allocate resources.** Track available capacity and offer it to frameworks. Resources include compute, reusable equipment, and consumable budgets supplied by external resource providers.
-2. **Execute tasks.** Validate task submissions against accepted offers, launch tasks on nodes, and enforce configured isolation.
-3. **Track execution.** Maintain cluster and task state, deliver status updates to frameworks, and expose operational APIs.
+1. **Allocate resources.** Track capacity and offer it to frameworks. Resources include compute, reusable equipment, and consumable budgets supplied by resource providers.
+2. **Execute tasks.** Validate task submissions against accepted offers, launch tasks on nodes, and enforce isolation.
+3. **Track execution.** Maintain cluster and task state, deliver status updates to frameworks, and expose APIs.
 
 Frameworks decide what work to run and which offers to accept. They own queuing, placement, retries, and application semantics. A framework may be a small agent-written scheduler or an integration with a distributed runtime such as [Ray](/frameworks/ray-on-medios).
 
@@ -38,7 +38,7 @@ Every machine that gives resources to the cluster runs the node process, `medios
 
 When a node starts, it registers with the controller and reports its resources: CPUs, memory, disk and ports, which it detects unless the operator sets them, plus any GPUs and dataset stores the operator configures. The controller records which nodes are registered, what each has free, which frameworks are subscribed and which tasks run where.
 
-The controller offers free resources to subscribed frameworks. A framework either declines an offer or accepts it with one or more tasks. The controller checks each task against the accepted offer and sends it to the node, which runs it in its own container or process and reports each state change back to the controller. The controller forwards those updates to the framework. Frameworks talk only to the controller; they never connect to a node.
+The controller offers free resources to frameworks. A framework either declines an offer or accepts it with one or more tasks. The controller checks each task against the accepted offer and sends it to the node, which runs it in its own container or process and reports each state change back to the controller. The controller forwards those updates to the framework. Frameworks talk only to the controller; they never connect to a node.
 
 Standby controllers can run next to the active one. They hold an election through etcd, and a standby takes over within seconds when the active controller stops; running tasks keep running during the switch. See [Leader Election](/cluster/leader-election).
 
