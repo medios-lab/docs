@@ -10,19 +10,26 @@ Medios is a resource broker for agentic and AI workloads. Nodes advertise their 
 
 Medios separates resource brokering from scheduling policy. The platform manages the offer loop, task launching, lifecycle tracking, and Linux isolation. Your framework — whether a 100-line AI agent loop or a higher-level distributed runtime such as Ray running via [Ray on Medios (`ray-medios`)](/frameworks/ray-on-medios) — owns queuing, placement, retries, and job semantics.
 
-## Two daemons and two HTTP APIs
+## Cluster layout
 
-A Medios cluster runs two daemons:
+A cluster has one controller and any number of nodes. Every machine that gives resources to the cluster runs the node process, `medios-node`, and one machine runs the controller process, `medios-controller`.
 
-- **`medios-controller`** tracks node registrations, generates resource offers, validates accepted tasks, and records task lifecycle state.
-- **`medios-node`** advertises declared machine resources, launches tasks inside isolated containers or processes, and streams status updates back to the controller.
+When a node starts, it registers with the controller and reports its resources: CPUs, memory, disk and ports, which it detects unless the operator sets them, plus any GPUs and dataset stores the operator configures. The controller keeps the cluster's state, meaning which nodes are registered, what each has free, which frameworks are subscribed and which tasks run where. It offers free resources to frameworks. When a framework accepts an offer with a task, the controller checks the task against that offer and sends it to the node, which runs it in its own container or process and reports each state change back to the controller. Frameworks talk only to the controller; they never connect to a node.
 
-External consumers talk to the cluster over two HTTP/JSON APIs:
+You can run standby controllers next to the leading one. They hold an election through etcd, and a standby takes over within seconds when the leader stops; running tasks keep running while that happens. See [Leader Election](/operations/leader-election).
 
-- **`/api/v1/scheduler`** streams resource offers and status updates to frameworks and accepts launch, decline, kill, and reconciliation calls.
-- **`/api/v1`** (Operator API) exposes cluster inspection and maintenance operations on both `medios-controller` and `medios-node`.
+## HTTP APIs
 
-Both daemons serve embedded OpenAPI 3 specifications at `/openapi.json` and `/.well-known/openapi.json`.
+All APIs are HTTP with JSON or protobuf bodies. Each v1 endpoint takes a POST whose `type` field names the call.
+
+| Endpoint | Served by | Used by |
+| --- | --- | --- |
+| `/api/v1/scheduler` | Controller | Frameworks. A framework subscribes, receives offers and task status updates on the stream, and sends launch, decline, kill and reconcile calls. See [Scheduler HTTP API](/api/scheduler). |
+| `/api/v1` | Controller and every node | Operators and tools: cluster state, maintenance and other operator calls. See [Operator HTTP API](/api/operator). |
+| `/api/v1/executor` | Node | Executors running tasks on that node. See [Executor HTTP API](/api/executor). |
+| `/api/v1/resource_provider` | Node and controller | Resource providers. A provider on a node offers resources from that node; a provider on the controller offers a pool that belongs to the whole cluster. See [Extending Resources](/architecture/extending-resources). |
+
+The controller and each node serve the OpenAPI specification for their own endpoints at `/openapi.json` and `/.well-known/openapi.json`. See [OpenAPI Discovery & Specs](/api/openapi).
 
 ## What Medios provides
 
