@@ -126,7 +126,7 @@ for (const sec of sections) {
 const llmsLines = [
   '# Medios Documentation',
   '',
-  '> Medios is a resource broker for agentic and AI workloads. Nodes advertise declared compute resources, `medios-controller` brokers resource offers, and external frameworks (including AI agents and runtimes like `ray-medios`) own scheduling policy over `/api/v1/scheduler`.',
+  '> Medios is a resource broker for agentic workflows. Nodes advertise declared compute resources, `medios-controller` brokers resource offers, and external frameworks (including AI agents and runtimes like `ray-medios`) own scheduling policy over `/api/v1/scheduler`.',
   '',
   '## Machine-Readable Bundles & Schemas',
   '',

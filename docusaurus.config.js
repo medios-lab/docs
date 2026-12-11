@@ -4,7 +4,7 @@ const { themes: prismThemes } = require('prism-react-renderer');
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Medios Documentation',
-  tagline: 'A resource broker for agentic and AI workloads',
+  tagline: 'A resource broker for agentic workflows',
   favicon: 'img/favicon.svg',
 
   url: 'https://medios-lab.github.io',

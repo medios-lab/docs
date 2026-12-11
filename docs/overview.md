@@ -6,54 +6,51 @@ doc_type: concept
 
 # Medios
 
-Medios is a resource broker for agentic and AI workloads. Nodes advertise their available compute resources, the controller turns those advertisements into resource offers, and external frameworks accept or decline offers to launch isolated tasks.
+Medios is an open-source resource broker and task-execution system for agentic workflows. Medios offers a cluster's resources to many frameworks, and each framework schedules its own work.
 
-Medios separates resource brokering from scheduling policy. The platform manages the offer loop, task launching, lifecycle tracking, and Linux isolation. Your framework — whether a 100-line AI agent loop or a higher-level distributed runtime such as Ray running via [Ray on Medios (`ray-medios`)](/frameworks/ray-on-medios) — owns queuing, placement, retries, and job semantics.
+Medios has three core functions:
 
-## Cluster layout
+1. **Allocate resources.** Track capacity and offer it to frameworks. Resources include compute, reusable equipment, and consumable budgets supplied by resource providers.
+2. **Execute tasks.** Validate task submissions against accepted offers, launch tasks on nodes, and enforce isolation.
+3. **Track execution.** Maintain cluster and task state, deliver status updates to frameworks, and expose APIs.
 
-A cluster has one controller and any number of nodes. Every machine that gives resources to the cluster runs the node process, `medios-node`, and one machine runs the controller process, `medios-controller`.
+Frameworks decide what work to run and which offers to accept. They own queuing, placement, retries, and application semantics. A framework may be a small agent-written scheduler or an integration with a distributed runtime such as [Ray](/frameworks/ray-on-medios).
 
-When a node starts, it registers with the controller and reports its resources: CPUs, memory, disk and ports, which it detects unless the operator sets them, plus any GPUs and dataset stores the operator configures. The controller keeps the cluster's state, meaning which nodes are registered, what each has free, which frameworks are subscribed and which tasks run where. It offers free resources to frameworks. When a framework accepts an offer with a task, the controller checks the task against that offer and sends it to the node, which runs it in its own container or process and reports each state change back to the controller. Frameworks talk only to the controller; they never connect to a node.
+A cluster consists of one active controller and one or more nodes. Nodes advertise resources and execute tasks. The controller manages resource offers, validates allocations, and tracks execution. Frameworks communicate with the controller through an HTTP API.
 
-You can run standby controllers next to the leading one. They hold an election through etcd, and a standby takes over within seconds when the leader stops; running tasks keep running while that happens. See [Leader Election](/cluster/leader-election).
+## Architecture
 
-## HTTP APIs
+```mermaid
+flowchart LR
+    FW["Framework"]
+    CTRL["medios-controller"]
+    N1["medios-node"]
+    N2["medios-node"]
+    ETCD["etcd (optional)"]
+
+    FW <-->|"offers, launches, status<br/>/api/v1/scheduler"| CTRL
+    CTRL <-->|"resources, tasks, status"| N1
+    CTRL <-->|"resources, tasks, status"| N2
+    CTRL -.->|"leader election"| ETCD
+```
+
+Each node runs the `medios-node` process.
+
+When a node starts, it registers with the controller and reports its resources: CPUs, memory, disk and ports, which it detects unless the operator sets them, plus any GPUs and dataset stores the operator configures. The controller records which nodes are registered, what each has free, which frameworks are subscribed and which tasks run where.
+
+The controller offers free resources to frameworks. A framework either declines an offer or accepts it with one or more tasks. The controller checks each task against the accepted offer and sends it to the node, which runs it in its own container or process and reports each state change back to the controller. The controller forwards those updates to the framework. Frameworks talk only to the controller; they never connect to a node.
+
+Standby controllers can run next to the active one. They hold an election through etcd, and a standby takes over within seconds when the active controller stops; running tasks keep running during the switch. See [Leader Election](/cluster/leader-election).
+
+### APIs
 
 All APIs are HTTP with JSON or protobuf bodies. Each v1 endpoint takes a POST whose `type` field names the call.
 
 | Endpoint | Served by | Used by |
 | --- | --- | --- |
-| `/api/v1/scheduler` | Controller | Frameworks. A framework subscribes, receives offers and task status updates on the stream, and sends launch, decline, kill and reconcile calls. See [Scheduler HTTP API](/api/scheduler). |
-| `/api/v1` | Controller and every node | Operators and tools: cluster state, maintenance and other operator calls. See [Operator HTTP API](/api/operator). |
-| `/api/v1/executor` | Node | Executors running tasks on that node. See [Executor HTTP API](/api/executor). |
-| `/api/v1/resource_provider` | Node and controller | Resource providers. A provider on a node offers resources from that node; a provider on the controller offers a pool that belongs to the whole cluster. See [Extending Resources](/frameworks/extending-resources). |
+| [`/api/v1/scheduler`](/api/scheduler) | Controller | Frameworks: subscribe, receive offers and status updates, and send launch, decline, kill and reconcile calls. |
+| [`/api/v1`](/api/operator) | Controller and every node | Operators and tools: cluster state, maintenance and other operator calls. |
+| [`/api/v1/executor`](/api/executor) | Node | Executors running tasks on that node. |
+| [`/api/v1/resource_provider`](/frameworks/extending-resources) | Node and controller | Resource providers. A provider on a node offers resources from that node; a provider on the controller offers a pool that belongs to the whole cluster. |
 
-The controller and each node serve the OpenAPI specification for their own endpoints at `/openapi.json` and `/.well-known/openapi.json`. See [OpenAPI Discovery & Specs](/api/openapi).
-
-## What Medios provides
-
-- **Extensible resource-offer brokering** across built-in compute, exclusive equipment, reusable hardware (`medios-gpu`), and consumable external budgets (`medios-tokens`) — see [Extending Resources](/frameworks/extending-resources).
-- **Two containerizers, one per cluster:** `medios` pulls OCI images directly without a Docker daemon; `docker_shell` delegates to the host `docker` CLI.
-- **Linux isolation** via cgroups v1 and v2, namespaces, POSIX rlimits, capabilities, seccomp, and operator-declared GPU devices.
-- **Shared dataset stores** declared per node as `store/<name>` resources with reader and writer unit accounting.
-- **Agentic task primitives:** structured progress reporting with stall detection, sidecar task observers, and post-exit finish hooks.
-- **Optional automatic failover** via etcd v3 leader election and `leveldb` controller persistence.
-
-## What Medios intentionally leaves out
-
-- **No built-in scheduler policy.** Medios emits offers; your framework decides what runs where.
-- **No web dashboard.** Downstream tooling builds on `/api/v1` (the Operator API) and `/metrics/snapshot`.
-- **No storage control plane.** Medios supports operator-declared shared dataset stores (`STORE` volumes), not arbitrary host-path mounts, CSI, or distributed block storage.
-- **No multi-tenant fairness platform.** Medios assumes a single trusted tenant per cluster, with optional mTLS, HTTP authentication, and `LocalAuthorizer` ACLs for multi-host deployments.
-
-## Choose your path
-
-| If you want to... | Start here |
-| --- | --- |
-| Run a local cluster and submit a task | [Quick-Start Guide](/quick-start) |
-| Deploy and secure a cluster | [Installation](/cluster/deployment-modes) and [Security](/cluster/security) |
-| Build a framework in Go | [Go SDK](/frameworks/go-sdk) |
-| Build a framework in another language or agent | [Building Frameworks](/frameworks) and [OpenAPI Discovery & Specs](/api/openapi) |
-| Look up daemon flags or wire endpoints | [CLI Tools](/cli) and [HTTP API & OpenAPI](/api) |
-| Read these docs programmatically as an AI agent | [`/llms.txt`](pathname:///llms.txt), [`/llms-framework.txt`](pathname:///llms-framework.txt), and [`/llms-operator.txt`](pathname:///llms-operator.txt) |
+The controller and each node serve the OpenAPI specification for their own endpoints at `/openapi.json`. See [OpenAPI Discovery & Specs](/api/openapi).
