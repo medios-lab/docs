@@ -1,7 +1,7 @@
 ---
 title: HTTP API & OpenAPI
 slug: /api
-doc_type: concept
+doc_type: reference
 ---
 
 # HTTP API & OpenAPI

@@ -65,6 +65,22 @@ function parseDoc(id) {
   return { id, title, docType, slug, summary, raw, body };
 }
 
+// A category becomes one section holding its landing page and direct pages;
+// each nested category becomes its own section, labelled "Parent: Child".
+function addCategory(sections, category, label) {
+  const ids = [];
+  if (category.link && category.link.type === 'doc' && category.link.id) {
+    ids.push(category.link.id);
+  }
+  const nested = [];
+  for (const sub of category.items || []) {
+    if (typeof sub === 'string') ids.push(sub);
+    else if (sub && typeof sub === 'object') nested.push(sub);
+  }
+  if (ids.length > 0) sections.push({ label, ids });
+  for (const sub of nested) addCategory(sections, sub, `${label}: ${sub.label}`);
+}
+
 function collectSections(items) {
   const sections = [];
   let topLevel = [];
@@ -76,16 +92,7 @@ function collectSections(items) {
         sections.push({ label: 'Start Here', ids: topLevel });
         topLevel = [];
       }
-      const ids = [];
-      if (item.link && item.link.type === 'doc' && item.link.id) {
-        ids.push(item.link.id);
-      }
-      if (Array.isArray(item.items)) {
-        for (const sub of item.items) {
-          if (typeof sub === 'string') ids.push(sub);
-        }
-      }
-      sections.push({ label: item.label, ids });
+      addCategory(sections, item, item.label);
     }
   }
   if (topLevel.length > 0) {
@@ -164,8 +171,8 @@ function writeBundle(filename, header, ids) {
   fs.writeFileSync(path.join(STATIC_DIR, filename), parts.join('\n'), 'utf8');
 }
 
-const frameworkPrefixes = ['overview', 'architecture/', 'workloads/', 'frameworks/', 'go-sdk/', 'api/', 'reference/task-fields', 'reference/task-state-reasons', 'known-issues', 'faq'];
-const operatorPrefixes = ['overview', 'quick-start', 'installation/', 'architecture/', 'operations/', 'security/', 'cli/', 'api/index', 'api/openapi', 'api/operator', 'reference/env-variables', 'reference/metrics', 'known-issues', 'faq'];
+const frameworkPrefixes = ['overview', 'frameworks/', 'tasks/', 'api/', 'reference/', 'known-issues', 'faq'];
+const operatorPrefixes = ['overview', 'quick-start', 'cluster/', 'cli/', 'api/index', 'api/openapi', 'api/operator', 'reference/requirements', 'reference/containerizers', 'reference/task-lifecycle', 'reference/env-variables', 'reference/metrics', 'known-issues', 'faq'];
 
 const matchesAny = (id, prefixes) => prefixes.some(p => (p.endsWith('/') ? id.startsWith(p) : id === p));
 

@@ -1,7 +1,7 @@
 ---
 title: Known Issues
 slug: /known-issues
-doc_type: reference
+doc_type: how-to
 ---
 
 # Known Issues

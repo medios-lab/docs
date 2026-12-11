@@ -34,5 +34,5 @@ See [Environment Variables](/reference/env-variables) for the full list of varia
 
 ## What's next
 
-- [Task Lifecycle & Sandboxes](/architecture/task-lifecycle)
+- [Task Lifecycle & Sandboxes](/reference/task-lifecycle)
 - [OpenAPI Discovery & Specs](/api/openapi)

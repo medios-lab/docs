@@ -22,14 +22,14 @@ flowchart LR
 
 ## Choose your client path
 
-- **Go (reference SDK):** Start with [Go SDK](/go-sdk) (`medios-lab/medios-sdk-go`), which handles RecordIO framing, `Medios-Stream-Id`, resource carving, offer helpers, sandbox tailing, and SQLite state persistence.
-- **Any other language or AI agent:** Use the embedded [OpenAPI Discovery & Specs](/api/openapi) with [RecordIO Framing](/api/recordio) and the [Scheduler Contract & Best Practices](/frameworks/contract).
-- **C++:** Link [C++ Scheduler Driver](/frameworks/cpp-driver) (`MediosSchedulerDriver`).
+- **Go (reference SDK):** Start with [Go SDK](/frameworks/go-sdk) (`medios-lab/medios-sdk-go`), which handles RecordIO framing, `Medios-Stream-Id`, resource carving, offer helpers, sandbox tailing, and SQLite state persistence.
+- **Any other language or AI agent:** Use the embedded [OpenAPI Discovery & Specs](/api/openapi) with [RecordIO Framing](/api/recordio) and the [Scheduler Contract & Best Practices](/reference/scheduler-contract).
+- **C++:** Link [C++ Scheduler Driver](/reference/cpp-driver) (`MediosSchedulerDriver`).
 
 ## Guides in this section
 
-- [Scheduler Contract & Best Practices](/frameworks/contract)
+- [Scheduler Contract & Best Practices](/reference/scheduler-contract)
 - [Reading Task Sandboxes](/frameworks/sandboxes)
 - [AI Agents as Frameworks](/frameworks/agents)
-- [C++ Scheduler Driver](/frameworks/cpp-driver)
+- [C++ Scheduler Driver](/reference/cpp-driver)
 - [Ray on Medios](/frameworks/ray-on-medios) — KubeRay-compatible framework running stock Ray on Medios

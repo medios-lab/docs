@@ -108,6 +108,6 @@ rm -rf /tmp/medios-controller /tmp/medios-node
 
 ## What's next
 
-- [Installation](/installation) — requirements, deployment modes, and building from source
-- [Architecture](/architecture) — how offers, containerizers, and tasks fit together
-- [Go SDK](/go-sdk) — write your first framework against this cluster
+- [Installation](/cluster/deployment-modes) — requirements, deployment modes, and building from source
+- [Architecture](/frameworks/architecture) — how offers, containerizers, and tasks fit together
+- [Go SDK](/frameworks/go-sdk) — write your first framework against this cluster

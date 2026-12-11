@@ -1,6 +1,6 @@
 ---
 title: Ray on Medios
-doc_type: concept
+doc_type: how-to
 ---
 
 # Ray on Medios (`ray-medios`)
@@ -48,5 +48,5 @@ Flags, runtime contracts, and worked examples live in `medios-lab/ray-medios`:
 ## What's next
 
 - [Building Frameworks](/frameworks)
-- [Networking Model](/architecture/networking)
-- [Go SDK](/go-sdk)
+- [Networking Model](/cluster/networking)
+- [Go SDK](/frameworks/go-sdk)

@@ -1,143 +1,183 @@
 /**
  * Medios public documentation sidebar (medios-lab/docs).
- * Modeled on docs.k3s.io: strict 2-level max depth, clickable category landings,
- * operator-lifecycle ordering, quarantined CLI/API reference, unversioned living docs.
+ * Top level is organized by reader: cluster operators, framework authors and
+ * task authors. Inside each reader section, pages are grouped as tutorials,
+ * how-to guides and explanation. Reference is shared by all readers.
  *
  * @type {import('@docusaurus/plugin-content-docs').SidebarsConfig}
  */
 const sidebars = {
   docsSidebar: [
-    'overview',
-    'quick-start',
+    "overview",
+    "quick-start",
     {
-      type: 'category',
-      label: 'Installation',
-      link: { type: 'doc', id: 'installation/index' },
-      items: [
-        'installation/requirements',
-        'installation/install',
-        'installation/docker',
-        'installation/build-from-source',
-        'installation/uninstall',
+      "type": "category",
+      "label": "Run a cluster",
+      "items": [
+        {
+          "type": "category",
+          "label": "How-to guides",
+          "items": [
+            "cluster/install",
+            "cluster/docker",
+            "cluster/build-from-source",
+            "cluster/uninstall",
+            "cluster/persistence",
+            "cluster/leader-election",
+            "cluster/upgrades",
+            "cluster/maintenance",
+            "cluster/gpus",
+            "cluster/stores",
+            "cluster/tls",
+            "cluster/authentication",
+            "cluster/authorization",
+            "cluster/hardening"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Explanation",
+          "items": [
+            "cluster/deployment-modes",
+            "cluster/security",
+            "cluster/networking"
+          ]
+        }
       ],
+      "link": {
+        "type": "doc",
+        "id": "cluster/index"
+      }
     },
     {
-      type: 'category',
-      label: 'Architecture',
-      link: { type: 'doc', id: 'architecture/index' },
-      items: [
-        'architecture/offers',
-        'architecture/extending-resources',
-        'architecture/containerizers',
-        'architecture/task-lifecycle',
-        'architecture/networking',
+      "type": "category",
+      "label": "Write a framework",
+      "items": [
+        {
+          "type": "category",
+          "label": "Tutorials",
+          "items": [
+            "frameworks/agents",
+            "frameworks/writing-a-framework"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "How-to guides",
+          "items": [
+            "frameworks/sandboxes",
+            "frameworks/ray-on-medios",
+            "frameworks/go-sdk-examples"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Explanation",
+          "items": [
+            "frameworks/architecture",
+            "frameworks/offers",
+            "frameworks/extending-resources",
+            "frameworks/gang-admission",
+            "frameworks/go-sdk"
+          ]
+        }
       ],
+      "link": {
+        "type": "doc",
+        "id": "frameworks/index"
+      }
     },
     {
-      type: 'category',
-      label: 'Cluster Operations',
-      link: { type: 'doc', id: 'operations/index' },
-      items: [
-        'operations/persistence',
-        'operations/leader-election',
-        'operations/upgrades',
-        'operations/maintenance',
-        'operations/gpus',
-        'operations/stores',
+      "type": "category",
+      "label": "Write tasks",
+      "items": [
+        {
+          "type": "category",
+          "label": "Tutorials",
+          "items": [
+            "tasks/first-observed-task"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "How-to guides",
+          "items": [
+            "tasks/containers",
+            "tasks/task-uris",
+            "tasks/watch-for-nan",
+            "tasks/token-budget"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Explanation",
+          "items": [
+            "tasks/task-observers",
+            "tasks/progress-and-stalls",
+            "tasks/multi-agent-budget"
+          ]
+        }
       ],
+      "link": {
+        "type": "doc",
+        "id": "tasks/index"
+      }
     },
     {
-      type: 'category',
-      label: 'Security',
-      link: { type: 'doc', id: 'security/index' },
-      items: [
-        'security/tls',
-        'security/authentication',
-        'security/authorization',
-        'security/hardening',
-      ],
+      "type": "category",
+      "label": "Reference",
+      "items": [
+        {
+          "type": "category",
+          "label": "CLI",
+          "items": [
+            "cli/controller",
+            "cli/node",
+            "cli/execute",
+            "cli/helpers"
+          ],
+          "link": {
+            "type": "doc",
+            "id": "cli/index"
+          }
+        },
+        {
+          "type": "category",
+          "label": "HTTP API",
+          "items": [
+            "api/openapi",
+            "api/scheduler",
+            "reference/scheduler-contract",
+            "api/operator",
+            "api/executor",
+            "api/recordio",
+            "reference/cpp-driver"
+          ],
+          "link": {
+            "type": "doc",
+            "id": "api/index"
+          }
+        },
+        "reference/go-sdk-packages",
+        "reference/task-fields",
+        "reference/containerizers",
+        "reference/task-lifecycle",
+        "reference/finish-hooks",
+        "reference/task-state-reasons",
+        "reference/requirements",
+        "reference/env-variables",
+        "reference/metrics"
+      ]
     },
     {
-      type: 'category',
-      label: 'Workloads & Task Features',
-      link: { type: 'doc', id: 'workloads/index' },
-      items: [
-        'workloads/containers',
-        'workloads/task-uris',
-        'workloads/task-observers',
-        'workloads/first-observed-task',
-        'workloads/watch-for-nan',
-        'workloads/progress-and-stalls',
-        'workloads/finish-hooks',
-        'workloads/token-budget-tutorial',
-        'workloads/multi-agent-budget-tutorial',
-        'workloads/gang-admission',
-      ],
+      "type": "category",
+      "label": "Release Notes",
+      "items": [
+        "release-notes/v1.0.x"
+      ]
     },
-    {
-      type: 'category',
-      label: 'Building Frameworks',
-      link: { type: 'doc', id: 'frameworks/index' },
-      items: [
-        'frameworks/contract',
-        'frameworks/sandboxes',
-        'frameworks/agents',
-        'frameworks/cpp-driver',
-        'frameworks/ray-on-medios',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Go SDK',
-      link: { type: 'doc', id: 'go-sdk/index' },
-      items: [
-        'go-sdk/writing-a-framework',
-        'go-sdk/packages',
-        'go-sdk/examples',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'CLI Tools',
-      link: { type: 'doc', id: 'cli/index' },
-      items: [
-        'cli/controller',
-        'cli/node',
-        'cli/execute',
-        'cli/helpers',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'HTTP API & OpenAPI',
-      link: { type: 'doc', id: 'api/index' },
-      items: [
-        'api/openapi',
-        'api/scheduler',
-        'api/operator',
-        'api/executor',
-        'api/recordio',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Reference',
-      items: [
-        'reference/env-variables',
-        'reference/task-state-reasons',
-        'reference/task-fields',
-        'reference/metrics',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Release Notes',
-      items: [
-        'release-notes/v1.0.x',
-      ],
-    },
-    'known-issues',
-    'faq',
+    "known-issues",
+    "faq"
   ],
 };
 
