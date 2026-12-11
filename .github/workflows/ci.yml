@@ -1,25 +1,61 @@
 name: Docs CI
 
+# The OpenAPI specs and the controller, node and execute CLI references are
+# built from medios-lab/medios on every run; they are not committed here.
+# The site is rebuilt and redeployed when this repo's main changes, when
+# medios-lab/medios sends a medios-release dispatch, and once a day so that
+# changes on MEDIOS_REF reach the site without a commit here.
+
 on:
   pull_request:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [medios-release]
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      medios_ref:
+        description: "Branch or tag of medios-lab/medios to build the API and CLI reference from"
+        required: true
+        default: "master"
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+env:
+  # The medios-lab/medios ref the reference pages describe. A dispatch may
+  # name another ref; every other trigger builds from this one.
+  MEDIOS_REF: ${{ github.event.inputs.medios_ref || github.event.client_payload.ref || 'master' }}
+
 jobs:
   lint-and-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Checkout medios-lab/medios at ${{ env.MEDIOS_REF }}
+        uses: actions/checkout@v4
+        with:
+          repository: medios-lab/medios
+          ref: ${{ env.MEDIOS_REF }}
+          path: _upstream/medios
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+
+      - name: Generate OpenAPI specs and CLI reference from medios-lab/medios
+        run: |
+          node scripts/sync-sources.mjs --medios-dir _upstream/medios
+          node scripts/gen-cli-reference.mjs --medios-dir _upstream/medios
+          echo "medios-lab/medios $(git -C _upstream/medios rev-parse HEAD) ($MEDIOS_REF)" >> "$GITHUB_STEP_SUMMARY"
+
       - run: npm run lint:docs
       - run: npm run build
       - name: Upload Pages artifact
