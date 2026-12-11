@@ -52,4 +52,4 @@ curl -s http://<controller-ip>:5050/nodes
 ## What's next
 
 - [Node Maintenance & Draining](/cluster/maintenance)
-- [Release Notes](/release-notes/v1.0.x)
+- [Release Notes](/release-notes/v0.1.14)

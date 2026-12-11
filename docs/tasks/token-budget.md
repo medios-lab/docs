@@ -9,7 +9,7 @@ doc_type: how-to
 `medios-tokens` is a **research preview** reference implementation demonstrating consumable API budgets on an unmodified Medios broker (single provider, single node). See the accompanying [technical note (PDF & LaTeX)](https://github.com/medios-lab/medios-tokens/tree/main/papers) for the writeup.
 :::
 
-In about ten minutes you will attach [`medios-tokens`](https://github.com/medios-lab/medios-tokens) to an unmodified Medios cluster, watch a consumable `token_budget` scalar appear in node offers alongside `cpus` and `mem`, and settle real task spend back into the pool using two patterns:
+In about ten minutes you will attach [`medios-tokens`](https://github.com/medios-lab/medios-tokens) to an unmodified Medios cluster, watch a consumable `token_budget` scalar appear in node offers alongside `cpus` and `mem`, and settle task spend back into the pool using two patterns:
 
 1. **Pattern 1 — Task Finish Hook settlement:** The task records its spend in `./usage.json`, and Medios's `TaskInfo.finish` hook posts actual consumption to `POST /settle`. Works with any LLM provider and fails closed if usage is missing.
 2. **Pattern 2 — Per-task scoped OpenRouter keys:** Before launching a task, the framework mints a hard-capped ephemeral key via `POST /provision`. When the task reaches any terminal state (`TASK_FINISHED`, `TASK_FAILED`, `TASK_KILLED`, etc.), `medios-tokens` automatically reads exact spend from OpenRouter, revokes the key, and returns unused credit to Medios offers.
@@ -48,7 +48,7 @@ sequenceDiagram
 
 - A running `medios-controller` at `http://127.0.0.1:5050` and `medios-node` at `http://127.0.0.1:5051` (see [Quick Start](/quick-start)).
 - Go 1.26 or newer (`medios-tokens` uses the Go standard library only, with zero third-party dependencies).
-- Optional for Pattern 2: an OpenRouter Management API key with read/write permissions (from OpenRouter **Settings → Management API Keys**).
+- For Pattern 2 only: an OpenRouter Management API key with read/write permissions (from OpenRouter **Settings → Management API Keys**).
 
 ## 1. Build and start `medios-tokens`
 

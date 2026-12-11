@@ -173,7 +173,7 @@ const sidebars = {
       "type": "category",
       "label": "Release Notes",
       "items": [
-        "release-notes/v1.0.x"
+        "release-notes/v0.1.14"
       ]
     },
     "known-issues",
