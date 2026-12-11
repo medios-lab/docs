@@ -108,6 +108,12 @@ Stop the node and controller with `Ctrl-C`, then remove the temporary work direc
 rm -rf /tmp/medios-controller /tmp/medios-node
 ```
 
+To remove Medios as well, run this from the directory and shell where you ran step 1, which still have `NAME` set. It deletes the unpacked `medios` directory, the archive and its checksum file:
+
+```sh
+rm -rf medios "$NAME.tar.gz" "$NAME.tar.gz.sha256"
+```
+
 ## What's next
 
 - [Installation](/cluster/deployment-modes) — requirements, deployment modes, and building from source
