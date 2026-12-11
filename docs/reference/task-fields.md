@@ -46,7 +46,7 @@ same task can behave differently depending on where it lands. This page lists,
 for each field a framework is likely to set, what each containerizer does with
 it.
 
-`medios` is the in-tree containerizer. What it honors depends on the
+`medios` is the default containerizer. What it honors depends on the
 isolators the node enables with `--isolation`, so its column names the
 isolator a field needs. `docker_shell` runs each task with `docker run`
 through `medios-docker-executor`; it has no isolators, and its column

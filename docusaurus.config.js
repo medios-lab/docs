@@ -66,6 +66,7 @@ const config = {
       {
         redirects: [
           { from: '/architecture', to: '/frameworks/architecture' },
+          { from: '/release-notes/v1.0.x', to: '/release-notes/v0.1.14' },
           { from: '/architecture/containerizers', to: '/reference/containerizers' },
           { from: '/architecture/extending-resources', to: '/frameworks/extending-resources' },
           { from: '/architecture/networking', to: '/cluster/networking' },

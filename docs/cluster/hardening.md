@@ -40,7 +40,7 @@ Pass `--seccomp_profile_name=default.json` (relative to `--seccomp_config_dir`) 
 
 ## 2. Enable fetcher egress guards
 
-Prevent `medios-fetcher` from reaching private RFC1918/loopback/metadata IPs (cloud metadata endpoints are always blocked by default):
+Prevent `medios-fetcher` from reaching loopback and RFC1918 private IPs. Cloud metadata, link-local and unspecified addresses are blocked whether or not this is set:
 
 ```sh
 export MEDIOS_FETCHER_DISALLOW_PRIVATE_IPS=true

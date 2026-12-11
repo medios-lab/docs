@@ -13,7 +13,7 @@ Instead of hoarding partial offers one node at a time while waiting for peers, a
 
 ## The grant arrives as one atomic `OFFERS` event
 
-When the allocator finds distinct nodes satisfying every requested shape simultaneously, it emits all matching offers together in a single `OFFERS` event. Each offer carries the node's hostname and reserved ports needed to wire distributed rendezvous (such as `MASTER_ADDR` and `MASTER_PORT`) across ranks before sending `ACCEPT`.
+When the allocator finds distinct nodes satisfying every requested shape simultaneously, it emits all matching offers together in a single `OFFERS` event. Each offer carries the node's hostname and its `ports` ranges, which a framework uses to wire distributed rendezvous (such as `MASTER_ADDR` and `MASTER_PORT`) across ranks before sending `ACCEPT`.
 
 ## Gang grants do not survive controller restart
 

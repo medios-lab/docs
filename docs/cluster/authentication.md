@@ -67,7 +67,7 @@ Only enable `trusted_header` when `medios-controller` or `medios-node` is unreac
 
 ## Two-tier principal attribution
 
-Every task carries two distinct identities:
+Every task carries two identities:
 
 1. **Framework principal (`FrameworkInfo.principal`):** identifies the framework itself.
 2. **Task submitter principal (`TaskInfo.principal`, required):** identifies the actor on whose behalf the task runs, formatted as `<kind>:<name>` where `<kind>` is `operator`, `team`, or `run` (for example `operator:alice`, `team:ml-infra`, or `run:eval-42`).
