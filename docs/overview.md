@@ -6,7 +6,7 @@ doc_type: concept
 
 # Medios
 
-Medios is an open-source resource broker and task-execution system for agentic and AI workloads. It allows independently developed frameworks to share finite resources while retaining their own scheduling policies.
+Medios is an open-source resource broker and task-execution system for agentic workflows. It allows independently developed frameworks to share finite resources while retaining their own scheduling policies.
 
 Medios has three core functions:
 
