@@ -16,7 +16,12 @@ function getArg(flag, fallback) {
 }
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const mediosDir = path.resolve(ROOT, getArg('--medios-dir', '../medios'));
+const mediosDirArg = getArg('--medios-dir', '');
+if (!mediosDirArg) {
+  console.error('--medios-dir is required: the path to a medios-lab/medios checkout');
+  process.exit(2);
+}
+const mediosDir = path.resolve(ROOT, mediosDirArg);
 const gitRef = getArg('--git-ref', '');
 const outDir = path.resolve(ROOT, getArg('--out-dir', '.'));
 

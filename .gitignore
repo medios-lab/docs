@@ -9,3 +9,10 @@ static/llms-operator.txt
 static/md/
 .DS_Store
 *.log
+
+# Generated from medios-lab/medios at build time (see README).
+static/openapi/controller.openapi.json
+static/openapi/node.openapi.json
+docs/cli/controller.md
+docs/cli/node.md
+docs/cli/execute.md

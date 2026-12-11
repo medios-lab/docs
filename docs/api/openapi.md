@@ -5,7 +5,7 @@ doc_type: reference
 
 # OpenAPI Discovery & Specs
 
-Both Medios daemons embed an OpenAPI 3 specification directly into the binary and serve it with `Content-Type: application/openapi+json` at standard discovery paths. In `medios v0.1.14`, the daemon binaries embed route-level discovery specs; the full ProtoJSON OpenAPI 3.1.0 specifications below are published here and scheduled for embedding in a subsequent `medios` release.
+Both Medios daemons embed an OpenAPI 3.1.0 specification in the binary and serve it with `Content-Type: application/openapi+json` at standard discovery paths. The specifications published on this site are built from the same source files in `medios-lab/medios`, so a daemon serves the specification for its own release. Releases up to and including `v0.1.14` embed a shorter specification that types each v1 call and event only by its `type` field.
 
 In the published OpenAPI 3.1.0 specs, every v1 typed RPC union (`SchedulerCall`, `SchedulerEvent`, `ControllerCall`, `ControllerResponse`, `ControllerEvent`, `NodeCall`, `NodeResponse`, `ExecutorCall`, `ExecutorEvent`, `ResourceProviderCall`, `ResourceProviderEvent`) is modeled with discriminated `oneOf` ProtoJSON schemas derived directly from `include/medios/v1/**/*.proto` with `additionalProperties: false` on protocol messages.
 
@@ -25,8 +25,8 @@ curl -s http://<node>:5051/.well-known/openapi.json
 
 Download the static OpenAPI 3.1.0 specifications bundled with this documentation build:
 
-- [Controller OpenAPI 3.1.0 JSON](pathname:///openapi/controller.openapi.json) (228 component schemas)
-- [Node OpenAPI 3.1.0 JSON](pathname:///openapi/node.openapi.json) (181 component schemas)
+- [Controller OpenAPI 3.1.0 JSON](pathname:///openapi/controller.openapi.json)
+- [Node OpenAPI 3.1.0 JSON](pathname:///openapi/node.openapi.json)
 
 ## Building clients in any language
 

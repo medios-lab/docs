@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Sync pinned OpenAPI specs from a medios checkout into static/openapi/.
- * Usage: node scripts/sync-sources.mjs --medios-dir ../medios
+ * Copy the OpenAPI specs from a medios-lab/medios checkout into static/openapi/.
+ * Usage: node scripts/sync-sources.mjs --medios-dir <path to medios checkout>
  */
 
 import fs from 'node:fs';
@@ -14,7 +14,12 @@ function getArg(flag, fallback) {
 }
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const mediosDir = path.resolve(ROOT, getArg('--medios-dir', '../medios'));
+const mediosDirArg = getArg('--medios-dir', '');
+if (!mediosDirArg) {
+  console.error('--medios-dir is required: the path to a medios-lab/medios checkout');
+  process.exit(2);
+}
+const mediosDir = path.resolve(ROOT, mediosDirArg);
 
 const copies = [
   ['api/openapi/controller.openapi.json', 'static/openapi/controller.openapi.json'],

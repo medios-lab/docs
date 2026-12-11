@@ -6,6 +6,7 @@ Public documentation site for [Medios](https://github.com/medios-lab/medios) and
 
 ```sh
 npm install
+# generate the reference pages first; see "Reference pages built from medios-lab/medios"
 npm start
 ```
 
@@ -22,13 +23,15 @@ npm run build
 - Every `sidebars.js` ID resolves to a Markdown file in `docs/` with no orphaned files.
 - No internal decision-record numbers, issue numbers, private hostnames/IPs, internal project names, or deprecated upstream vocabulary appear in published product pages.
 
-## Syncing from upstream product repositories
+## Reference pages built from medios-lab/medios
 
-OpenAPI specs and generated CLI flag tables can be refreshed from local checkouts of `medios-lab/medios` and `medios-lab/medios-sdk-go`:
+The OpenAPI specs (`static/openapi/*.json`) and the controller, node and execute CLI references (`docs/cli/{controller,node,execute}.md`) are generated from a `medios-lab/medios` checkout and are not committed. CI checks out `medios-lab/medios` and generates them on every run; see `.github/workflows/ci.yml` for the ref it builds from. Edit the specs and daemon flags in `medios-lab/medios`, not here.
+
+To build the site locally, generate them first from a local checkout:
 
 ```sh
-node scripts/sync-sources.mjs --medios-dir ../medios --go-sdk-dir ../medios-sdk-go
-node scripts/gen-cli-reference.mjs --medios-dir ../medios
+node scripts/sync-sources.mjs --medios-dir <path to medios checkout>
+node scripts/gen-cli-reference.mjs --medios-dir <path to medios checkout>
 ```
 
 ## Scope
