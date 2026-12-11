@@ -61,4 +61,4 @@ curl -s http://<controller>:5050/metrics/snapshot
 ## What's next
 
 - [OpenAPI Discovery & Specs](/api/openapi)
-- [Security](/security) — protecting diagnostic endpoints with `--authenticate_http_readonly=true`
+- [Security](/cluster/security) — protecting diagnostic endpoints with `--authenticate_http_readonly=true`

@@ -51,5 +51,5 @@ Common `TaskStatus.Reason` values emitted by Medios on terminal and non-terminal
 
 ## What's next
 
-- [Task Lifecycle & Sandboxes](/architecture/task-lifecycle)
+- [Task Lifecycle & Sandboxes](/reference/task-lifecycle)
 - [Scheduler HTTP API](/api/scheduler)

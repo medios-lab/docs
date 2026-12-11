@@ -166,5 +166,5 @@ Your script subscribed over RecordIO, carved resources without dropping offer me
 ## What's next
 
 - [OpenAPI Discovery & Specs](/api/openapi) — inspect the full schema or generate typed clients
-- [Go SDK](/go-sdk) — production reference SDK
-- [Scheduler Contract & Best Practices](/frameworks/contract)
+- [Go SDK](/frameworks/go-sdk) — production reference SDK
+- [Scheduler Contract & Best Practices](/reference/scheduler-contract)

@@ -32,7 +32,7 @@ Download the static OpenAPI 3.1.0 specifications bundled with this documentation
 
 The v1 APIs use a typed `POST` envelope whose `type` field selects the logical call (for example `SUBSCRIBE`, `ACCEPT`, `DECLINE`, or `GET_STATE`). Use the OpenAPI specs to inspect routes, status codes, and headers, and pair them with [RecordIO Framing](/api/recordio) for the `SUBSCRIBE` event stream.
 
-If you are writing a framework in Go, use the reference [Go SDK](/go-sdk).
+If you are writing a framework in Go, use the reference [Go SDK](/frameworks/go-sdk).
 
 ## What's next
 

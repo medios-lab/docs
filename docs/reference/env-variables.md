@@ -34,7 +34,7 @@ Every `medios-controller` and `medios-node` CLI flag can be supplied as `MEDIOS_
 
 ## Variables injected into task finish hooks
 
-`medios-executor` builds each [Task Finish Hook](/workloads/finish-hooks) environment from three sources in precedence order — `--executor_environment_variables`, then `TaskFinish.command.environment`, then four non-overridable variables:
+`medios-executor` builds each [Task Finish Hook](/reference/finish-hooks) environment from three sources in precedence order — `--executor_environment_variables`, then `TaskFinish.command.environment`, then four non-overridable variables:
 
 | Variable | Description |
 | --- | --- |

@@ -82,4 +82,4 @@ Response: `202 Accepted`, empty body.
 
 - [OpenAPI Discovery & Specs](/api/openapi)
 - [RecordIO Framing](/api/recordio)
-- [Scheduler Contract & Best Practices](/frameworks/contract)
+- [Scheduler Contract & Best Practices](/reference/scheduler-contract)

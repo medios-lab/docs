@@ -1,7 +1,7 @@
 ---
 title: CLI Tools
 slug: /cli
-doc_type: concept
+doc_type: reference
 ---
 
 # CLI Tools

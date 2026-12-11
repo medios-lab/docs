@@ -41,4 +41,4 @@ Response: `200 OK` with JSON `{"type": "GET_NODES", "get_nodes": {"nodes": [...]
 ## What's next
 
 - [OpenAPI Discovery & Specs](/api/openapi)
-- [Node Maintenance & Draining](/operations/maintenance)
+- [Node Maintenance & Draining](/cluster/maintenance)

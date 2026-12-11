@@ -48,5 +48,5 @@ curl -s "http://<node-host>:5051/files/read?path=<url-encoded-path>&offset=0&len
 
 ## What's next
 
-- [Go SDK: Packages & Helpers](/go-sdk/packages) — automatic node resolution and chunked UTF-8 tailing via `sandbox.Resolver`
-- [Task Lifecycle & Sandboxes](/architecture/task-lifecycle)
+- [Go SDK: Packages & Helpers](/reference/go-sdk-packages) — automatic node resolution and chunked UTF-8 tailing via `sandbox.Resolver`
+- [Task Lifecycle & Sandboxes](/reference/task-lifecycle)

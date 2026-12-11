@@ -36,7 +36,7 @@ Fields of `TaskObserver`, which appears as `TaskInfo.observers`, and what the co
 
 ### What's next
 
-- [Task observers](/workloads/task-observers)
+- [Task observers](/tasks/task-observers)
 
 ## Containerizer field support
 
@@ -63,7 +63,7 @@ reason `REASON_TASK_INVALID` and a message naming the field.
 | `command.value`, `shell`, `arguments` | Honored | Honored; the command runs inside the image |
 | `command.environment` `VALUE` variables | Honored | Honored, as `--env` |
 | `command.environment` `SECRET` variables | Honored | Ignored |
-| `command.uris` | Fetched into the sandbox ([task-uris.md](/workloads/task-uris)) | Fetched into the sandbox, which is bind-mounted into the container at the same path |
+| `command.uris` | Fetched into the sandbox ([task-uris.md](/tasks/task-uris)) | Fetched into the sandbox, which is bind-mounted into the container at the same path |
 | `command.user` | Honored when the node allows switching user | Ignored; the container runs as its image's user |
 | `kill_policy.grace_period` | Honored | Honored, as `docker stop --time`, rounded up to whole seconds; 10 s when unset |
 | `max_completion_time` | Honored | Ignored |

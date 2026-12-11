@@ -164,8 +164,8 @@ function writeBundle(filename, header, ids) {
   fs.writeFileSync(path.join(STATIC_DIR, filename), parts.join('\n'), 'utf8');
 }
 
-const frameworkPrefixes = ['overview', 'architecture/', 'workloads/', 'frameworks/', 'go-sdk/', 'api/', 'reference/task-fields', 'reference/task-state-reasons', 'known-issues', 'faq'];
-const operatorPrefixes = ['overview', 'quick-start', 'installation/', 'architecture/', 'operations/', 'security/', 'cli/', 'api/index', 'api/openapi', 'api/operator', 'reference/env-variables', 'reference/metrics', 'known-issues', 'faq'];
+const frameworkPrefixes = ['overview', 'frameworks/', 'tasks/', 'api/', 'reference/', 'known-issues', 'faq'];
+const operatorPrefixes = ['overview', 'quick-start', 'cluster/', 'cli/', 'api/index', 'api/openapi', 'api/operator', 'reference/requirements', 'reference/containerizers', 'reference/task-lifecycle', 'reference/env-variables', 'reference/metrics', 'known-issues', 'faq'];
 
 const matchesAny = (id, prefixes) => prefixes.some(p => (p.endsWith('/') ? id.startsWith(p) : id === p));
 
