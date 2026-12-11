@@ -34,7 +34,7 @@ flowchart LR
     CTRL -.->|"leader election"| ETCD
 ```
 
-Every machine that gives resources to the cluster runs the node process, `medios-node`. The controller process, `medios-controller`, runs on its own machine or next to a node.
+Every machine that gives resources to the cluster runs the node process, `medios-node`.
 
 When a node starts, it registers with the controller and reports its resources: CPUs, memory, disk and ports, which it detects unless the operator sets them, plus any GPUs and dataset stores the operator configures. The controller records which nodes are registered, what each has free, which frameworks are subscribed and which tasks run where.
 
