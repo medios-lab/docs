@@ -5,7 +5,7 @@ doc_type: concept
 
 # Architecture
 
-A Medios cluster has one controller and any number of nodes. The controller, `medios-controller`, coordinates offers and task lifecycle across the cluster. Each compute machine runs a node, `medios-node`, which enforces declared resource limits and launches executors.
+A Medios cluster has one active controller, optional standby controllers, and any number of nodes. The controller, `medios-controller`, coordinates offers and task lifecycle across the cluster. Each compute machine runs a node, `medios-node`, which enforces declared resource limits and launches executors.
 
 ## Cluster topology
 
