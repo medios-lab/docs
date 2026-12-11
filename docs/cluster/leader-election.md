@@ -38,6 +38,7 @@ Start each `medios-node` with `--controller=etcd://<etcd-host>:2379/medios-prod`
 medios-node \
   --controller=etcd://<etcd-host>:2379/medios-prod \
   --ip=<node-ip> --port=5051 \
+  --hostname=<node-dns-name> --attributes=host:<node-name> \
   --work_dir=/var/lib/medios/node \
   --launcher_dir=<medios-bin-dir>
 ```

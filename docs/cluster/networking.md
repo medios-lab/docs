@@ -17,6 +17,15 @@ A task's address is the node's hostname from the offer, together with ports
 the framework reserved from that offer's `ports` resource. This holds on both
 containerizers.
 
+The hostname comes from the node's `--hostname` flag. Without it the node
+reverse-resolves its own IP address and reports the name found, or the IP
+address when the resolver has no name for it; `--no-hostname_lookup` skips
+the lookup and reports the IP address. On a cluster of more than one machine,
+start each node with `--hostname=<node-dns-name>`, a name that resolves to the
+node from every machine a framework or client reaches tasks from. To give the
+node a short label for people reading the controller's `/state`, add
+`--attributes=host:<name>`; Medios does not use the attribute for addressing.
+
 Each node advertises a `ports` resource of type `RANGES`; the node's
 `--resources` flag sets the range, and a node that does not declare one
 advertises `31000-32000`. A framework reserves ports the way it reserves any

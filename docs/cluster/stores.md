@@ -50,6 +50,7 @@ At least one of `readers` or `writers` must be greater than `0`.
 medios-node \
   --controller=<controller>:5050 \
   --ip=<node-ip> --port=5051 \
+  --hostname=<node-dns-name> --attributes=host:<node-name> \
   --work_dir=/var/lib/medios/node \
   --launcher_dir=<medios-bin-dir> \
   --containerizers=medios \
