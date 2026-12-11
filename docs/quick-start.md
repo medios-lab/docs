@@ -50,13 +50,15 @@ In terminal 1, start `medios-controller` bound to loopback with an in-memory reg
 
 ## 3. Start a node
 
-In terminal 2, start `medios-node` pointing at the controller. `--launcher_dir` must point to the directory containing `medios-executor`:
+In terminal 2, start `medios-node` pointing at the controller. `--launcher_dir` must point to the directory containing `medios-executor`. `--runtime_dir` keeps the node's runtime state under its work directory, so it does not collide with another node on the same machine, and `--attributes=host:` labels the node with this machine's short hostname in the controller's `/state`:
 
 ```sh
 <medios-bin-dir>/medios-node \
   --controller=127.0.0.1:5050 \
   --ip=127.0.0.1 --port=5051 \
   --work_dir=/tmp/medios-node \
+  --runtime_dir=/tmp/medios-node/runtime \
+  --attributes=host:$(hostname -s) \
   --containerizers=medios --launcher=posix --isolation= \
   --launcher_dir=<medios-bin-dir> \
   --resources='cpus:2;mem:1024;disk:1024'
