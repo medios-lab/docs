@@ -16,7 +16,7 @@ A Medios cluster is a homogeneous runtime zone (`medios` or `docker_shell`). Eli
 
 ## Why did my CPU-only framework receive zero offers on a GPU cluster?
 
-By default (`--filter_gpu_resources=false`), `medios-controller` offers GPU-bearing nodes to every framework, and frameworks that do not request `gpus` simply leave them unused. However, if the cluster operator enabled `--filter_gpu_resources=true`, the allocator excludes every resource on a GPU-bearing node — including its CPUs and memory — from frameworks that do not declare `GPU_RESOURCES` in `FrameworkInfo.capabilities`. Add `GPU_RESOURCES` to `FrameworkInfo.capabilities` so your framework receives offers regardless of that controller flag.
+By default (`--filter_gpu_resources=false`), `medios-controller` offers GPU-bearing nodes to every framework, and frameworks that do not request `gpus` leave them unused. However, if the cluster operator enabled `--filter_gpu_resources=true`, the allocator excludes every resource on a GPU-bearing node — including its CPUs and memory — from frameworks that do not declare `GPU_RESOURCES` in `FrameworkInfo.capabilities`. Add `GPU_RESOURCES` to `FrameworkInfo.capabilities` so your framework receives offers regardless of that controller flag.
 
 ## Which SDKs does Medios ship?
 

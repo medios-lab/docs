@@ -10,7 +10,7 @@ Medios exposes typed RPC-style HTTP/1.1 JSON endpoints on both daemons, backed b
 
 ## Why there are two OpenAPI specifications
 
-`medios-controller` and `medios-node` intentionally expose overlapping paths (`/api/v1`, `/state`, `/flags`, `/health`, `/version`). Publishing one specification per daemon avoids path collisions and mirrors runtime behavior exactly:
+`medios-controller` and `medios-node` expose overlapping paths (`/api/v1`, `/state`, `/flags`, `/health`, `/version`). Publishing one specification per daemon avoids path collisions and mirrors runtime behavior:
 
 - **Controller spec:** `/api/v1/scheduler`, `/api/v1` (controller operator calls), `/state`, `/nodes`, `/tasks`, `/frameworks`, `/metrics/snapshot`, and utility routes.
 - **Node spec:** `/api/v1/executor`, `/api/v1` (node operator calls), `/files/*`, `/stores/*`, `/state`, and utility routes.

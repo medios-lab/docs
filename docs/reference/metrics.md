@@ -12,7 +12,7 @@ HTTP inspection endpoints exposed by both `medios-controller` (default port `505
 | `/health` | `GET` | Liveness check (`200 OK`). |
 | `/version` | `GET` | JSON build version, git SHA, and build metadata. |
 | `/state` | `GET` | Full JSON state snapshot of the daemon (including `flags`). |
-| `/flags` | `GET` | Active startup flags as JSON. |
+| `/flags` | `GET` | Startup flags as JSON. |
 | `/metrics/snapshot` | `GET` | Flat JSON map of all current daemon counters and gauges for Prometheus or custom scrapers. |
 | `/system/stats.json` | `GET` | Host CPU, load average, and memory statistics. |
 | `/logging/toggle` | `GET` / `POST` | Temporarily raise verbosity (`?level=1&duration=60secs`). |
@@ -34,7 +34,7 @@ curl -s http://<controller>:5050/metrics/snapshot
 | `controller/nodes_active` / `controller/nodes_inactive` / `controller/nodes_unreachable` | Gauge | Active, deactivated, and unreachable node counts. |
 | `controller/frameworks_connected` / `controller/frameworks_active` | Gauge | Connected and active framework counts. |
 | `controller/outstanding_offers` | Gauge | Unaccepted offers currently held by frameworks. |
-| `controller/tasks_staging` / `controller/tasks_starting` / `controller/tasks_running` / `controller/tasks_killing` / `controller/tasks_unreachable` | Gauge | Current live task counts by non-terminal state. |
+| `controller/tasks_staging` / `controller/tasks_starting` / `controller/tasks_running` / `controller/tasks_killing` / `controller/tasks_unreachable` | Gauge | Current task counts by non-terminal state. |
 | `controller/tasks_finished` / `controller/tasks_failed` / `controller/tasks_killed` / `controller/tasks_error` / `controller/tasks_dropped` / `controller/tasks_lost` / `controller/tasks_gone` / `controller/tasks_gone_by_operator` | Counter | Cumulative terminal task counts by state. |
 | `controller/valid_status_updates` / `controller/invalid_status_updates` | Counter | Valid vs. invalid status updates processed by the controller. |
 | `controller/invalid_task_progress_reports` / `controller/invalid_task_finish_outcomes` | Counter | Dropped malformed `TaskStatus.progress` or `TaskStatus.finish` payloads. |

@@ -69,7 +69,7 @@ Only enable `trusted_header` when `medios-controller` or `medios-node` is unreac
 
 Every task carries two distinct identities:
 
-1. **Framework principal (`FrameworkInfo.principal`):** identifies the scheduling framework itself.
+1. **Framework principal (`FrameworkInfo.principal`):** identifies the framework itself.
 2. **Task submitter principal (`TaskInfo.principal`, required):** identifies the actor on whose behalf the task runs, formatted as `<kind>:<name>` where `<kind>` is `operator`, `team`, or `run` (for example `operator:alice`, `team:ml-infra`, or `run:eval-42`).
 
 The controller refuses any `ACCEPT` carrying a task without a valid `TaskInfo.principal` and records both `TaskStatus.principal` and `TaskStatus.framework_principal` on status updates for auditability.

@@ -161,10 +161,10 @@ task hello-agent-1 -> TASK_FINISHED
 
 ## What you built
 
-Your script subscribed over RecordIO, carved resources without dropping offer metadata, suppressed idle offers, acknowledged status updates, and tore down cleanly.
+Your script subscribed over RecordIO, carved resources without dropping offer metadata, suppressed offers, acknowledged status updates, and tore down.
 
 ## What's next
 
 - [OpenAPI Discovery & Specs](/api/openapi) — inspect the full schema or generate typed clients
-- [Go SDK](/frameworks/go-sdk) — production reference SDK
+- [Go SDK](/frameworks/go-sdk) — reference SDK
 - [Scheduler Contract & Best Practices](/reference/scheduler-contract)

@@ -5,7 +5,7 @@ doc_type: tutorial
 
 # Write a Framework with `medios-sdk-go`
 
-In about ten minutes you wire up a Go framework that subscribes to a controller, carves resources safely, launches tasks with a required submitter principal, acknowledges updates, reads sandbox `stdout`, and tears down cleanly.
+In about ten minutes you wire up a Go framework that subscribes to a controller, carves resources safely, launches tasks with a required submitter principal, acknowledges updates, reads sandbox `stdout`, and tears down.
 
 ## What you need
 

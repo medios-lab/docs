@@ -17,6 +17,6 @@ A `TaskInfo` describes what a node executes, what resources it consumes, and how
 - [Watch Task Output for NaN](/tasks/watch-for-nan) — detect training NaNs within a second.
 - [Progress & Stall Detection](/tasks/progress-and-stalls) — report typed progress and kill stalled tasks automatically.
 - [Task Finish Hooks](/reference/finish-hooks) — run a bounded post-exit hook after the work command exits.
-- [Budget LLM Token Spend with `medios-tokens`](/tasks/token-budget) — hands-on tutorial for consumable token budgets, finish-hook settlement, and per-task scoped OpenRouter keys.
-- [Advanced: Multi-Agent Budget Contention vs. Orchestration](/tasks/multi-agent-budget) — live benchmark comparing naive FIFO contention against a budget-aware orchestrator sharing one token pool.
+- [Budget LLM Token Spend with `medios-tokens`](/tasks/token-budget) — tutorial for consumable token budgets, finish-hook settlement, and per-task scoped OpenRouter keys.
+- [Advanced: Multi-Agent Budget Contention vs. Orchestration](/tasks/multi-agent-budget) — live benchmark comparing FIFO contention against a budget-aware orchestrator sharing one token pool.
 - [Multi-Node Gang Admission](/frameworks/gang-admission) — reserve and launch multi-node jobs atomically.

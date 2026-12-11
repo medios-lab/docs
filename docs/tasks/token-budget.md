@@ -6,7 +6,7 @@ doc_type: how-to
 # Budget LLM token spend with `medios-tokens`
 
 :::note Research Preview
-`medios-tokens` is a **research preview** reference implementation demonstrating consumable API budgets on an unmodified Medios broker (single provider, single node). See the accompanying [technical note (PDF & LaTeX)](https://github.com/medios-lab/medios-tokens/tree/main/papers) for the experimental writeup.
+`medios-tokens` is a **research preview** reference implementation demonstrating consumable API budgets on an unmodified Medios broker (single provider, single node). See the accompanying [technical note (PDF & LaTeX)](https://github.com/medios-lab/medios-tokens/tree/main/papers) for the writeup.
 :::
 
 In about ten minutes you will attach [`medios-tokens`](https://github.com/medios-lab/medios-tokens) to an unmodified Medios cluster, watch a consumable `token_budget` scalar appear in node offers alongside `cpus` and `mem`, and settle real task spend back into the pool using two patterns:
@@ -95,7 +95,7 @@ Frameworks subscribed to `/api/v1/scheduler` now receive `token_budget: 100` ins
 
 In Pattern 1, the task reserves its worst-case budget in `TaskInfo.resources`, writes actual spend into `./usage.json` inside its sandbox, and attaches a [Task Finish Hook](/reference/finish-hooks) that runs after the work command exits—even on non-zero exit or framework kill.
 
-The repository includes a complete worked example under `examples/finish-hook-settle/`:
+The repository includes a worked example under `examples/finish-hook-settle/`:
 
 - `work.sh` — runs either offline (`--fake-spend <N> [--fail]`) or against OpenRouter (`OPENROUTER_API_KEY`), writing `{"actual": <amount>}` to `./usage.json`.
 - `settle-hook.sh` — reads `MEDIOS_TASK_ID` (injected by the executor) and `./usage.json`, then posts `{"task_id": "...", "actual": ...}` to `$MEDIOS_TOKENS_ADMIN_URL/settle`. If `./usage.json` is missing or malformed, the hook skips settlement and **fails closed** so the full reservation stays consumed.
@@ -179,7 +179,7 @@ curl -s -X POST http://127.0.0.1:9095/provision \
   -d '{"task_id":"task-1","limit":0.05}'
 ```
 
-`medios-tokens` calls `POST https://openrouter.ai/api/v1/keys`, returns the secret key once so the framework can inject it into the task's environment (`OPENROUTER_API_KEY`), and writes **only** the opaque `key_hash` to `/tmp/medios-tokens.state.json`. The raw secret is never persisted to disk.
+`medios-tokens` calls `POST https://openrouter.ai/api/v1/keys`, returns the secret key once so the framework can inject it into the task's environment (`OPENROUTER_API_KEY`), and writes **only** the `key_hash` to `/tmp/medios-tokens.state.json`. The raw secret is never persisted to disk.
 
 3. Launch the task with that key. OpenRouter enforces the `$0.05` ceiling directly on every inference request.
 
@@ -199,7 +199,7 @@ curl -s -X POST http://127.0.0.1:9095/provision \
 
 ## 4. Replenish the budget externally
 
-When `token_budget` hits `0`, Medios continues offering idle `cpus` and `mem`, while frameworks that require `token_budget` wait automatically until capacity is replenished.
+When `token_budget` hits `0`, Medios continues offering idle `cpus` and `mem`, while frameworks that require `token_budget` wait until capacity is replenished.
 
 Top up the ledger via HTTP (or send `kill -USR1 <pid>` to add `--refill-amount`, clamped at `--cap`):
 
@@ -209,7 +209,7 @@ curl -s -X POST http://127.0.0.1:9095/refill \
   -d '{"amount":40}'
 ```
 
-`medios-tokens` immediately pushes a fresh `UPDATE_STATE` to `medios-node`, and waiting frameworks receive new offers containing the replenished `token_budget`.
+`medios-tokens` immediately pushes an `UPDATE_STATE` to `medios-node`, and waiting frameworks receive new offers containing the replenished `token_budget`.
 
 ## Choosing between Pattern 1 and Pattern 2
 
@@ -222,7 +222,7 @@ curl -s -X POST http://127.0.0.1:9095/refill \
 
 ## What you built
 
-You added consumable budget semantics (`reserve -> spend -> settle -> refill`) to a Medios cluster using only the standard HTTP Resource Provider and operator event APIs—with zero changes to Medios core and zero C++ coupling.
+You added consumable budget semantics (`reserve -> spend -> settle -> refill`) to a Medios cluster using only the HTTP Resource Provider and operator event APIs—with zero changes to Medios core and zero C++ coupling.
 
 ## What's next
 

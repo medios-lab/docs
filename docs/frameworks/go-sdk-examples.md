@@ -16,7 +16,7 @@ The [`medios-sdk-go/examples`](https://github.com/medios-lab/medios-sdk-go/tree/
 | `examples/multi-role` | Multi-role offer handling and role-scoped resource carving. |
 | `examples/ports` | Carving `RANGES` port resources from an offer for listening tasks. |
 | `examples/kernel-host` | Host-level task execution pattern. |
-| `examples/observer-haiku` | Demonstration task observer binary that tails `./stdout` and emits periodic judgments using an external credential file. |
+| `examples/observer-haiku` | Task observer binary that tails `./stdout` and emits periodic judgments using an external credential file. |
 
 ## Run `examples/reference`
 

@@ -8,7 +8,7 @@ doc_type: reference
 ## Overview
 
 RecordIO is the name for a set of binary data exchange formats.
-The basic idea is to divide the data into individual chunks, called 'records',
+The idea is to divide the data into individual chunks, called 'records',
 and then to prepend to every record its length in bytes, followed by the data.
 
 Since there is no formal specification of the RecordIO format, there tend
@@ -68,7 +68,7 @@ boundaries; this should not have any effect on the recipient application.
 
 ## Streaming HTTP requests and header negotiation
 
-RecordIO framing is used on both `/api/v1/scheduler` and streaming `/api/v1` Operator API calls, with one important difference in HTTP header negotiation:
+RecordIO framing is used on both `/api/v1/scheduler` and streaming `/api/v1` Operator API calls, with one difference in HTTP header negotiation:
 
 - **Scheduler API (`POST /api/v1/scheduler` `SUBSCRIBE`):** set `Accept: application/json` (or `Accept: application/x-protobuf`). The controller responds with `Content-Type: application/json` (or `application/x-protobuf`) and streams RecordIO-framed events in the body. Do **not** send `Accept: application/recordio` or `Message-Accept` to `/api/v1/scheduler` (the controller returns `406 Not Acceptable` if `Accept` does not allow `application/json` or `application/x-protobuf`).
 - **Node Operator streaming API (`POST /api/v1`, for example `ATTACH_CONTAINER_OUTPUT` / `ATTACH_CONTAINER_INPUT`):** clients may request RecordIO framing explicitly by setting `Accept: application/recordio` together with `Message-Accept: application/json` (or `application/x-protobuf`). The server responds with `Content-Type: application/recordio` and `Message-Content-Type: application/json` (or `application/x-protobuf`). For non-streaming requests (`Accept: application/json` or `application/x-protobuf`), `Message-Accept` must not be set.

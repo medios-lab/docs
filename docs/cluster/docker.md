@@ -5,14 +5,14 @@ doc_type: how-to
 
 # Run Medios with Docker Compose
 
-You end with a networked controller and node running in Ubuntu 24.04 containers with persistent build artifacts.
+You end with a controller and node running in Ubuntu 24.04 containers with persistent build artifacts.
 
 ## Before you begin
 
 - Docker Desktop, Colima, OrbStack, or Linux `dockerd` with `docker compose` available: `docker compose version` prints a version.
 - A clone of `https://github.com/medios-lab/medios`.
 
-## 1. Build the development image
+## 1. Build the image
 
 ```sh
 docker compose build

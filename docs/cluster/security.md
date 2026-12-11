@@ -5,7 +5,7 @@ doc_type: concept
 
 # Security
 
-Medios defaults to low-ceremony local development (`identity_assertion` authentication and loopback binding) and activates production security controls through explicit flags as a cluster crosses trust boundaries.
+Medios defaults to local development (`identity_assertion` authentication and loopback binding) and activates production security controls through flags as a cluster crosses trust boundaries.
 
 ## Security controls by deployment mode
 

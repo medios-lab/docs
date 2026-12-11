@@ -5,7 +5,7 @@ doc_type: reference
 
 # Task Lifecycle & Sandboxes
 
-Every accepted task progresses through a well-defined sequence of status updates reported from the node to the controller and streamed to the framework.
+Every accepted task progresses through a sequence of status updates reported from the node to the controller and streamed to the framework.
 
 ## Task states
 
@@ -35,7 +35,7 @@ stateDiagram-v2
 
 ## Sandbox directory layout
 
-Each task run gets an isolated working directory under the node's `--work_dir`:
+Each task run gets a working directory under the node's `--work_dir`:
 
 ```text
 <node-work-dir>/nodes/<node-id>/frameworks/<framework-id>/executors/<executor-id>/runs/<container-id>/

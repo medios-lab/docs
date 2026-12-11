@@ -6,7 +6,7 @@ doc_type: how-to
 
 # Known Issues
 
-Concrete platform constraints and workarounds.
+Platform constraints and workarounds.
 
 ## `medios-execute` fails on macOS with `Failed to obtain the IP address`
 
@@ -22,7 +22,7 @@ Pure-HTTP frameworks using `/api/v1/scheduler` are unaffected.
 
 Two common causes:
 
-1. **`FrameworkInfo.user` does not exist on the node:** When `--switch_user=true`, the node calls `setuid` before launching the executor. Pass a real OS account present on every node.
+1. **`FrameworkInfo.user` does not exist on the node:** When `--switch_user=true`, the node calls `setuid` before launching the executor. Pass an OS account present on every node.
 2. **Missing `--launcher_dir` on `medios-node`:** Command tasks require `medios-executor` inside `--launcher_dir`.
 
 ## `docker_shell` rejects `LAUNCH_GROUP` task groups
@@ -31,7 +31,7 @@ Two common causes:
 
 ## `medios` containerizer ignores OCI image `User`
 
-The in-tree `medios` containerizer runs tasks as the OS user specified by `FrameworkInfo.user` / `CommandInfo.user` (when `--switch_user=true`) rather than the image's `USER` directive, and does not populate `HOME`.
+The `medios` containerizer runs tasks as the OS user specified by `FrameworkInfo.user` / `CommandInfo.user` (when `--switch_user=true`) rather than the image's `USER` directive, and does not populate `HOME`.
 
 ## `command.uris` `cache` flag is accepted but ignored
 

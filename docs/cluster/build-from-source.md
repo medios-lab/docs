@@ -5,7 +5,7 @@ doc_type: how-to
 
 # Build from Source
 
-You end with compiled `medios-controller`, `medios-node`, `medios-execute`, and helper binaries in `build/src/`, verified by `ctest`.
+You end with `medios-controller`, `medios-node`, `medios-execute`, and helper binaries in `build/src/`, verified by `ctest`.
 
 ## Before you begin
 

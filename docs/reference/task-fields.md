@@ -5,7 +5,7 @@ doc_type: reference
 
 # Task, Container & Observer Fields
 
-Exact field contracts for `TaskObserver` and per-containerizer `TaskInfo` field support.
+Field contracts for `TaskObserver` and per-containerizer `TaskInfo` field support.
 
 ## Task observer fields
 
@@ -125,7 +125,7 @@ provisioning is not terminated before the executor can register.
 
 ### Node restart and recovery (`docker_shell`)
 
-The `docker_shell` containerizer is intentionally stateless across `medios-node`
+The `docker_shell` containerizer is stateless across `medios-node`
 restarts: it does not checkpoint container state or re-attach to running Docker
 containers on recovery. Tasks interrupted by a `medios-node` restart transition
 to terminal/unreachable (`TASK_LOST` / `TASK_FAILED`), and frameworks are

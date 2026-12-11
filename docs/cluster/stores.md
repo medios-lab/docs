@@ -5,7 +5,7 @@ doc_type: how-to
 
 # Configure Shared Dataset Stores
 
-A shared dataset store lets an operator expose a host directory as a named shared resource `store/<name>` with declared class, locality, and reader/writer unit capacities. Tasks request a store by name and access mode (`STORE` volumes) rather than naming arbitrary host paths.
+An operator exposes a host directory as a named shared resource `store/<name>` with class, locality, and reader/writer unit capacities. Tasks request a store by name and access mode (`STORE` volumes) rather than naming host paths.
 
 ## Before you begin
 
@@ -123,7 +123,7 @@ Only `STORE` volumes are accepted on `TaskInfo.container.volumes`; `HOST_PATH` a
 
 ## 4. Browse store files over HTTP
 
-Nodes expose declared stores read-only under `/stores/<name>` using the node files API (protected by `get_endpoints` ACLs when authorization is enabled).
+Nodes expose stores read-only under `/stores/<name>` using the node files API (protected by `get_endpoints` ACLs when authorization is enabled).
 
 ## Clean up
 

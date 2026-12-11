@@ -13,15 +13,15 @@ Each offer carries a `node_id`, a `framework_id`, a role, node attributes, and a
 
 - **`SCALAR`:** floating-point quantities such as `cpus`, `mem` (in MiB), `disk` (in MiB), `gpus`, or operator-declared custom names.
 - **`RANGES`:** integer intervals such as `ports` (`31000-32000`).
-- **Opaque metadata:** arbitrary key/value labels attached to resources (for example `class=h100`). The controller compares metadata by equality and never interprets the values.
+- **Opaque metadata:** key/value labels attached to resources (for example `class=h100`). The controller compares metadata by equality and never interprets the values.
 
 ## Offered, accepted, and consumed are ledger entries
 
-Medios accounts strictly for **declared** capacity and **allocated** ledger entries, not live OS utilization metrics. A resource carved from an offer remains charged to the task until the task reaches a terminal state.
+Medios accounts for **declared** capacity and **allocated** ledger entries, not live OS utilization metrics. A resource carved from an offer remains charged to the task until the task reaches a terminal state.
 
 ## Resource identity must be preserved on accept
 
-An offered `Resource` carries role, reservation, allocation info, resource provider, and metadata fields. When accepting an offer, carve the desired quantity out of the offered `Resource` object with all other fields intact rather than constructing a bare `Resource` from scratch.
+An offered `Resource` carries role, reservation, allocation info, resource provider, and metadata fields. When accepting an offer, carve the quantity out of the offered `Resource` object with all other fields intact rather than constructing a bare `Resource`.
 
 ```json
 {

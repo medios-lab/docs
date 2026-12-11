@@ -5,7 +5,7 @@ doc_type: concept
 
 # Progress & Stall Detection
 
-Medios lets a task report structured progress on its status record and optionally enforces a stall window that either reports or kills tasks whose numeric progress stops advancing.
+A task reports structured progress on its status record, and Medios optionally enforces a stall window that either reports or kills tasks whose numeric progress stops advancing.
 
 ## Progress updates travel on `TaskStatus.progress`
 
@@ -30,11 +30,11 @@ When a task declares `progress_policy`, the controller validates the policy at s
 
 - **`action: "REPORT"`** emits a `TASK_RUNNING` status update whose `message` starts with `REASON_PROGRESS_STALLED: no progress for ...` and leaves the task running. If progress later advances, the stall state resets for the next episode.
 - **`action: "KILL"`** terminates the task through the task's kill-policy escalation (`SIGTERM`, grace period, then `SIGKILL`) and emits terminal state **`TASK_FAILED`** with reason **`REASON_PROGRESS_STALLED`**.
-- Long-running services with no completion fraction omit `progress_policy`.
+- Services with no completion fraction omit `progress_policy`.
 
 ## Observers cannot spoof progress
 
-Sidecar [Task Observers](/tasks/task-observers) write only the human-readable `progress.message`. They never alter the numeric progress value or reset the stall clock.
+Sidecar [Task Observers](/tasks/task-observers) write only `progress.message`. They never alter the numeric progress value or reset the stall clock.
 
 ## Example
 

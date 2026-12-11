@@ -65,7 +65,7 @@ Submit `container.type = "DOCKER"` with `container.docker`:
 
 ## Clean up
 
-Containers stop and exit automatically once the command finishes.
+Containers stop and exit once the command finishes.
 
 ## What's next
 

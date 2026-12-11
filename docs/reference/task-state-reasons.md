@@ -19,7 +19,7 @@ Common `TaskStatus.Reason` values emitted by Medios on terminal and non-terminal
 : The framework principal is not authorized by `LocalAuthorizer` to run the task or act for the declared `TaskInfo.principal`.
 
 `REASON_CONTAINER_LAUNCH_FAILED`
-: The node containerizer failed to prepare or launch the container before the work command started.
+: The containerizer failed to prepare or launch the container before the work command started.
 
 ## Execution failures (`TASK_FAILED` / `TASK_KILLED`)
 

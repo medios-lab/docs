@@ -5,7 +5,7 @@ doc_type: concept
 
 # Multi-Node Gang Admission
 
-Gang admission lets a framework request an all-or-none set of per-node resource shapes — such as four nodes each with eight H100 GPUs for distributed training — and receive the entire grant atomically in one `OFFERS` event.
+A framework requests an all-or-none set of per-node resource shapes — such as four nodes each with eight H100 GPUs for distributed training — and receives the entire grant atomically in one `OFFERS` event.
 
 ## A `REQUEST` call specifies per-node resource shapes
 
