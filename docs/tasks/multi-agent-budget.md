@@ -6,7 +6,7 @@ doc_type: concept
 # Advanced: multi-agent budget contention vs. orchestration
 
 :::note Research Preview
-This benchmark exercises `medios-tokens` (research preview) on local single-node clusters. See the full experimental writeup in [`medios-lab/medios-tokens/papers/`](https://github.com/medios-lab/medios-tokens/tree/main/papers).
+This benchmark exercises `medios-tokens` (research preview) on local single-node clusters. See the full writeup in [`medios-lab/medios-tokens/papers/`](https://github.com/medios-lab/medios-tokens/tree/main/papers).
 :::
 
 In the [previous tutorial](/tasks/token-budget), you attached `medios-tokens` to a single cluster and settled individual tasks. Now look at what happens when **multiple agents share one `token_budget` pool**.
@@ -80,11 +80,11 @@ BENCHMARK VERIFIED: same broker, same medios-tokens, policy in the scheduler.
 
 ## 3. How Case 2 (Smart Budget Orchestrator) solves it
 
-The smart scheduler reads the exact same `OFFERS` stream and applies three lightweight policies—still with zero changes to Medios core or `medios-tokens`:
+The smart scheduler reads the exact same `OFFERS` stream and applies three policies—still with zero changes to Medios core or `medios-tokens`:
 
 1. **Full-chain admission (pre-planning):** Before launching step 1 of a research workflow, the orchestrator checks `offer.token_budget - committed_high >= chain_cost`. It never starts a chain that cannot afford to reach `synthesize`.
-2. **Right-sized reservations + settlement recycling:** Instead of blanket `25`-unit reservations, each step reserves close to its expected ceiling (`8`, `10`, `9`) and immediately settles actual spend (`5`, `8`, `7`). Returned credit flows straight into the next `UPDATE_STATE` offer.
-3. **Watermark-driven model routing:** Once the high-value workflows finish, `token_budget` stands at `20`—below the orchestrator's `25`-unit watermark. Instead of failing or blocking, the orchestrator automatically routes `digest-1` and `digest-2` to the cheap model tier (`6` units actual each), completing both background tasks with `8` units to spare.
+2. **Right-sized reservations + settlement recycling:** Instead of blanket `25`-unit reservations, each step reserves close to its expected ceiling (`8`, `10`, `9`) and immediately settles actual spend (`5`, `8`, `7`). Returned credit flows into the next `UPDATE_STATE` offer.
+3. **Watermark-driven model routing:** Once the high-value workflows finish, `token_budget` stands at `20`—below the orchestrator's `25`-unit watermark. Instead of failing or blocking, the orchestrator routes `digest-1` and `digest-2` to the cheap model tier (`6` units actual each), completing both background tasks with `8` units to spare.
 
 ## Key architectural takeaway
 
@@ -94,6 +94,6 @@ Because Medios exposes remaining `token_budget` directly inside `OFFERS`, any or
 
 ## What's next
 
-- [Budget LLM Token Spend with `medios-tokens`](/tasks/token-budget) — foundational tutorial for Pattern 1 (finish hooks) and Pattern 2 (OpenRouter scoped keys)
+- [Budget LLM Token Spend with `medios-tokens`](/tasks/token-budget) — tutorial for Pattern 1 (finish hooks) and Pattern 2 (OpenRouter scoped keys)
 - [Extending Resources](/frameworks/extending-resources) — how `medios-gpu` and `medios-tokens` extend Medios without core modifications
-- [Building Frameworks](/frameworks) — write your own custom scheduler in Go or Python
+- [Building Frameworks](/frameworks) — write your own scheduler in Go or Python

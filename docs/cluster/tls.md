@@ -134,7 +134,7 @@ Start the node with the same variables pointing at `node-1.key` and
 `node-1.crt`.
 
 - **Recommended executor transport (`--http_executor_domain_sockets=true`):**
-  When HTTP executors talk to the local node over a UNIX domain socket
+  When HTTP executors talk to the node over a UNIX domain socket
   (`--http_executor_domain_sockets=true`), they do not open a TCP/TLS
   connection and **do not need `LIBPROCESS_SSL_KEY_FILE`** in
   `--executor_environment_variables`. Keep `node-1.key` mode `0600` owned by
@@ -144,7 +144,7 @@ Start the node with the same variables pointing at `node-1.key` and
   TCP (`--http_executor_domain_sockets=false`), pass TLS variables through
   `--executor_environment_variables` using a dedicated localhost-only
   executor certificate (`subjectAltName=IP:127.0.0.1`, or `node-1.key` only on
-  single-tenant nodes). `medios-executor` automatically strips
+  single-tenant nodes). `medios-executor` strips
   `LIBPROCESS_SSL_KEY_FILE` and `LIBPROCESS_SSL_KEY_PASSWORD` before forking
   task commands and finish hooks.
 
@@ -186,13 +186,13 @@ connection carries, so a certificate's `subjectAltName` must cover both:
 
 1. **The address the daemon advertises and listens on** (`--ip`, and
    `--advertise_ip` when they differ).
-2. **The outbound egress IP seen by peers when the daemon initiates a
+2. **The egress IP seen by peers when the daemon initiates a
    connection.** In libprocess, message passing can open a new
    controller-to-node TCP connection when no reusable socket exists; the node
    acts as the TLS server on that connection and verifies the controller's
    certificate against the controller's source IP. If the controller sits
    behind NAT or a multi-homed routing table, include both its advertised IP
-   and its outbound egress IP in `controller.crt`'s `subjectAltName`
+   and its egress IP in `controller.crt`'s `subjectAltName`
    (e.g. `subjectAltName=IP:10.0.0.1,IP:198.51.100.10`). Likewise, a node
    behind NAT needs both its private `--ip` and its public `--advertise_ip`
    in `node-1.crt`.
@@ -216,7 +216,7 @@ the controller sees.
   untrusted networks cannot hold open half-completed TLS handshakes.
 - **Enable application-layer authentication and ACLs alongside mTLS.** Mutual TLS verifies that a peer holds a certificate
   signed by the cluster CA and matching its IP; it does not bind a certificate
-  to a specific framework principal, node ID, or operator role. Production
+  to a framework principal, node ID, or operator role. Production
   deployments must also enable `--authenticate_frameworks=true`,
   `--authenticate_http_frameworks=true`, `--authenticate_nodes=true`,
   `--authenticate_http_readwrite=true`, `--authenticate_http_readonly=true`,
@@ -234,7 +234,7 @@ the controller sees.
   and reissuing.
 - Identity beyond the CA. Verification establishes that a peer holds a
   certificate the CA signed and that it names the peer's address; it does
-  not tie a certificate to a particular node id or framework principal.
+  not tie a certificate to a node id or framework principal.
   Framework and node authentication are separate mechanisms with their own
   flags (see the production hardening checklist above).
 - Partial TLS. A process is either all TLS or all plaintext; it cannot serve

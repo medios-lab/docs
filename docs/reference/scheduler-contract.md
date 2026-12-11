@@ -5,7 +5,7 @@ doc_type: reference
 
 # Scheduler Contract & Best Practices
 
-Every well-behaved Medios framework follows eight operational rules on `/api/v1/scheduler`.
+Every well-behaved Medios framework follows eight rules on `/api/v1/scheduler`.
 
 ## 1. Send `Medios-Stream-Id` and handle `307` / `400` responses
 

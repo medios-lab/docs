@@ -77,7 +77,7 @@ Save `/etc/medios/acls.json` with `"permissive": false` and explicit rules for n
 
 ## 2. Write the node ACL file (`node_acls.json`)
 
-`medios-node` authorizes local HTTP inspection, sandbox file reads (`/files/*`), and read-only store browsing (`/stores/<name>`) against its own ACL file. Save `/etc/medios/node_acls.json`:
+`medios-node` authorizes HTTP inspection, sandbox file reads (`/files/*`), and store browsing (`/stores/<name>`) against its own ACL file. Save `/etc/medios/node_acls.json`:
 
 ```json
 {

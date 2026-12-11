@@ -21,7 +21,7 @@ Nothing an observer prints changes the task's progress value, resets its stall c
 
 ## An observer lives and dies with the task
 
-The executor signals observers when it signals the task, SIGTERM and then SIGKILL on the task's own grace timer, across each observer's whole process group. An observer that exits on its own is not restarted; its exit appears once as `<name>: exited <status>`. An observer that fails to start appears once as `<name>: did not start: <reason>`, and the task runs regardless. Observers run inside the task's container or cgroup and count against the task's allocation.
+The executor signals observers when it signals the task, SIGTERM and then SIGKILL on the task's grace timer, across each observer's whole process group. An observer that exits on its own is not restarted; its exit appears once as `<name>: exited <status>`. An observer that fails to start appears once as `<name>: did not start: <reason>`, and the task runs regardless. Observers run inside the task's container or cgroup and count against the task's allocation.
 
 ## Example
 

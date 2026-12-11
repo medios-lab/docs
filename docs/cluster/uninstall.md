@@ -38,7 +38,7 @@ rm -rf "$HOME/.medios" /tmp/medios-controller /tmp/medios-node
 
 ## 3. Remove binaries and unit files
 
-Remove the installed binaries from `<install-prefix>` and any service unit files under `/etc/systemd/system/medios-*.service` (Linux) or `~/Library/LaunchAgents/dev.medios.*.plist` (macOS), then reload the service manager:
+Remove the binaries from `<install-prefix>` and any service unit files under `/etc/systemd/system/medios-*.service` (Linux) or `~/Library/LaunchAgents/dev.medios.*.plist` (macOS), then reload the service manager:
 
 ```sh
 sudo systemctl daemon-reload

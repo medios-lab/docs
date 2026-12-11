@@ -19,7 +19,7 @@ Subclass the `Scheduler` interface (`registered`, `resourceOffers`, `statusUpdat
 - Call `driver.launchTasks()` or `driver.acceptOffers()` to launch tasks, and `driver.declineOffer()` to return unused offers.
 - Call `driver.stop()` when shutting down cleanly.
 
-For new external frameworks, prefer the [Go SDK](/frameworks/go-sdk) or the [HTTP API & OpenAPI](/api/openapi) so your framework stays decoupled from C++ build toolchains and libprocess.
+For new frameworks, prefer the [Go SDK](/frameworks/go-sdk) or the [HTTP API & OpenAPI](/api/openapi) so your framework stays decoupled from C++ build toolchains and libprocess.
 
 ## What's next
 

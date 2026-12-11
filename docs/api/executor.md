@@ -12,7 +12,7 @@ doc_type: reference
 | Call `type` | Purpose |
 | --- | --- |
 | `SUBSCRIBE` | Opens the RecordIO event stream and replays unacknowledged updates and unacknowledged tasks on recovery. |
-| `UPDATE` | Reports a `TaskStatus` change with a unique `uuid` until acknowledged by the node. |
+| `UPDATE` | Reports a `TaskStatus` change with a `uuid` until acknowledged by the node. |
 | `MESSAGE` | Sends opaque bytes back to the framework via the node and controller. |
 
 ## Events

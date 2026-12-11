@@ -78,7 +78,7 @@ medios-node \
   --resources='cpus:16;mem:65536;disk:204800;gpus:2'
 ```
 
-At startup, `com_medioslab_medios_gpu` verifies every declared device UUID against NVML on the host. If a declared device is missing or unreadable, `medios-node` exits with an explicit error naming the invalid unit.
+At startup, `com_medioslab_medios_gpu` verifies every declared device UUID against NVML on the host. If a declared device is missing or unreadable, `medios-node` exits with an error naming the invalid unit.
 
 :::note `docker_shell` GPU nodes
 On `--containerizers=docker_shell` nodes, `com_medioslab_medios_gpu` is not used. Instead, declare whole GPU counts in `--resources='...;gpus:2'`; `docker_shell` maps granted whole GPUs to Docker device indices `0..N-1` via `--gpus` and `NVIDIA_VISIBLE_DEVICES` (containers granted 0 GPUs get `NVIDIA_VISIBLE_DEVICES=void`). Fractional GPU grants are refused on `docker_shell`, and GPU assignments are not recovered across `medios-node` restarts.

@@ -33,7 +33,7 @@ The node runs `medios-fetcher` (which must be present in the node's `--launcher_
 1. If `extract` is true and the file is a known archive (`.tar`, `.tar.gz`/`.tgz`, `.tar.bz2`, `.zip`, `.gz`), it is unpacked into the sandbox with `tar`/`unzip`/`gunzip`. Otherwise the file is left as-is.
 2. If `executable` is true, the file is made executable.
 
-If any URI fails to fetch, or `medios-fetcher` is missing from `launcher_dir`, the container fails at the `FETCHING` stage and the task gets `TASK_FAILED` — there is no silent fallback to running the command without its artifacts.
+If any URI fails to fetch, or `medios-fetcher` is missing from `launcher_dir`, the container fails at the `FETCHING` stage and the task gets `TASK_FAILED` — there is no fallback to running the command without its artifacts.
 
 ## Caching
 
