@@ -14,7 +14,7 @@ Ray and Medios operate at different layers: Medios brokers node resources and en
 | Component | Supported version / mode |
 | --- | --- |
 | `medios` | `v0.1.14+` |
-| `medios-sdk-go` | `v0.15.0` |
+| `medios-sdk-go` | `v0.17.0` |
 | Ray | `2.60.0` (stock `kuberay-autoscaler`) |
 | Containerizers | `medios` and `docker_shell` |
 | Release status | `v0.1.0` preview |
