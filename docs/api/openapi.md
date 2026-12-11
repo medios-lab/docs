@@ -7,7 +7,7 @@ doc_type: reference
 
 Both Medios daemons embed an OpenAPI 3.1.0 specification in the binary and serve it with `Content-Type: application/openapi+json` at standard discovery paths. The specifications published on this site are built from the same source files in `medios-lab/medios`, so a daemon serves the specification for its own release. Releases up to and including `v0.1.14` embed a shorter specification that types each v1 call and event only by its `type` field.
 
-In the published OpenAPI 3.1.0 specs, every v1 typed RPC union (`SchedulerCall`, `SchedulerEvent`, `ControllerCall`, `ControllerResponse`, `ControllerEvent`, `NodeCall`, `NodeResponse`, `ExecutorCall`, `ExecutorEvent`, `ResourceProviderCall`, `ResourceProviderEvent`) is modeled with discriminated `oneOf` ProtoJSON schemas derived directly from `include/medios/v1/**/*.proto` with `additionalProperties: false` on protocol messages.
+In the published OpenAPI 3.1.0 specs, every v1 typed RPC union (`SchedulerCall`, `SchedulerEvent`, `ControllerCall`, `ControllerResponse`, `ControllerEvent`, `NodeCall`, `NodeResponse`, `ExecutorCall`, `ExecutorEvent`, `ResourceProviderCall`, `ResourceProviderEvent`) is modeled with discriminated `oneOf` ProtoJSON schemas, written by hand to match `include/medios/v1/**/*.proto`, with `additionalProperties: false` on protocol messages.
 
 ## Runtime discovery endpoints
 
