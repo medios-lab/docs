@@ -57,6 +57,7 @@ In terminal 2, start `medios-node` pointing at the controller. `--launcher_dir` 
   --controller=127.0.0.1:5050 \
   --ip=127.0.0.1 --port=5051 \
   --work_dir=/tmp/medios-node \
+  --runtime_dir=/tmp/medios-node/runtime \
   --containerizers=medios --launcher=posix --isolation= \
   --launcher_dir=<medios-bin-dir> \
   --resources='cpus:2;mem:1024;disk:1024'
